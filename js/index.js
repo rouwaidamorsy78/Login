@@ -31,7 +31,9 @@ function signUpButton() {
         password: userPasswordInput.value,
     };
 
-    if (!userData.name || !userData.email || !userData.password) {
+    var storedData = JSON.parse(localStorage.getItem('userDataList')) || [];
+
+    if (!userData.name && !userData.email && !userData.password) {
         required.classList.remove('d-none');
         success.classList.add('d-none');
         exsistData.classList.add('d-none');
@@ -39,7 +41,7 @@ function signUpButton() {
     }
 
     
-    var storedData = JSON.parse(localStorage.getItem('userDataList')) ;
+     
 
   
     var exists = storedData.some(user => user.email === userData.email);
